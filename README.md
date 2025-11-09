@@ -28,7 +28,7 @@ A multi-user collaborative drawing application with real-time synchronization us
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
+git clone <https://github.com/Srithinreddy22/flam-frontend-assignment-.git>
 cd collaborative-canvas
 ```
 
