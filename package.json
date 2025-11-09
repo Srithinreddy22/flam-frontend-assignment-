@@ -1,0 +1,36 @@
+{
+  "name": "collaborative-canvas",
+  "version": "1.0.0",
+  "description": "Multi-user collaborative drawing application with real-time synchronization",
+  "main": "server/server.js",
+  "scripts": {
+    "build": "npm run clean && npm run build:server && npm run build:client && npm run postbuild",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build:client": "tsc -p tsconfig.client.json",
+    "postbuild": "node build.js",
+    "clean": "node -e \"const fs=require('fs');if(fs.existsSync('dist')){fs.rmSync('dist',{recursive:true,force:true});}\"",
+    "start": "npm run build && node dist/server/server.js",
+    "dev": "npm run build && nodemon dist/server/server.js",
+    "install-deps": "npm install"
+  },
+  "keywords": [
+    "canvas",
+    "websocket",
+    "collaborative",
+    "drawing"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.6.1",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.17",
+    "@types/node": "^20.4.5",
+    "@types/uuid": "^9.0.0",
+    "nodemon": "^3.0.1",
+    "typescript": "^5.1.6"
+  }
+}

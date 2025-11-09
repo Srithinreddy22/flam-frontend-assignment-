@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collaborative Canvas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Collaborative Canvas</h1>
+            <div class="status-indicator">
+                <span id="connectionStatus" class="status offline">Disconnected</span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="toolbar">
+                <div class="tool-section">
+                    <h3>Tools</h3>
+                    <div class="tool-buttons">
+                        <button id="brushTool" class="tool-btn active" data-tool="brush">
+                            🖌️ Brush
+                        </button>
+                        <button id="eraserTool" class="tool-btn" data-tool="eraser">
+                            🧹 Eraser
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <h3>Color</h3>
+                    <div class="color-picker-container">
+                        <input type="color" id="colorPicker" value="#000000">
+                        <div class="color-presets">
+                            <div class="color-preset" data-color="#000000" style="background-color: #000000;"></div>
+                            <div class="color-preset" data-color="#FF0000" style="background-color: #FF0000;"></div>
+                            <div class="color-preset" data-color="#00FF00" style="background-color: #00FF00;"></div>
+                            <div class="color-preset" data-color="#0000FF" style="background-color: #0000FF;"></div>
+                            <div class="color-preset" data-color="#FFFF00" style="background-color: #FFFF00;"></div>
+                            <div class="color-preset" data-color="#FF00FF" style="background-color: #FF00FF;"></div>
+                            <div class="color-preset" data-color="#00FFFF" style="background-color: #00FFFF;"></div>
+                            <div class="color-preset" data-color="#FFFFFF" style="background-color: #FFFFFF;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <h3>Stroke Width</h3>
+                    <div class="stroke-control">
+                        <input type="range" id="strokeWidth" min="1" max="50" value="5">
+                        <span id="strokeWidthValue">5px</span>
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <h3>Actions</h3>
+                    <div class="action-buttons">
+                        <button id="undoBtn" class="action-btn">↶ Undo</button>
+                        <button id="redoBtn" class="action-btn">↷ Redo</button>
+                        <button id="clearBtn" class="action-btn clear">🗑️ Clear</button>
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <h3>Online Users (<span id="userCount">0</span>)</h3>
+                    <ul id="userList" class="user-list"></ul>
+                </div>
+            </aside>
+
+            <main class="canvas-container">
+                <div class="canvas-wrapper">
+                    <canvas id="drawingCanvas" width="1200" height="800"></canvas>
+                    <canvas id="cursorCanvas" width="1200" height="800"></canvas>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/main.js"></script>
+</body>
+</html>
